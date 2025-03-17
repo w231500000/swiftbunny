@@ -19,7 +19,8 @@ export default defineConfig({
       resolvers: [ElementPlusResolver()],
     }),
     Components({
-      resolvers: [ElementPlusResolver()],
+      // 1.配置elementplus採用sass樣式配色系統
+      resolvers: [ElementPlusResolver({importStyle:"sass"})],
     }),
   ],
   resolve: {
@@ -28,4 +29,14 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url))
     },
   },
+  css:{
+    preprocessorOptions:{
+      scss:{
+        // 2.自動導入訂製化樣式文件進行樣式覆蓋
+        additionalData:`
+        @use "@/styles/element/index.scss" as *;
+        `,
+      }
+    }
+  }
 })
