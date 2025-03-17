@@ -1,21 +1,34 @@
+// createRouter:創建router實例
+// createWebHistory:使用html5的history模式
+
 import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
+import Login from '@/views/Login/index.vue' // 引入login頁面
+import Layout from '@/views/Layout/index.vue' // 引入layout頁面
+import Home from '@/views/Home/index.vue' // 引入home頁面
+import Category from '@/views/Category/index.vue' // 引入category頁面
+
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
+  // 路由配置path和component對應關係的位置
   routes: [
     {
       path: '/',
-      name: 'home',
-      component: HomeView,
+      component: Layout,
+      children:[
+        {
+          path: '',
+          component: Home
+        },
+        {
+          path: 'category',
+          component: Category
+        }
+      ]
     },
     {
-      path: '/about',
-      name: 'about',
-      // route level code-splitting
-      // this generates a separate chunk (About.[hash].js) for this route
-      // which is lazy-loaded when the route is visited.
-      component: () => import('../views/AboutView.vue'),
+      path: '/login',
+      component: Login,
     },
   ],
 })

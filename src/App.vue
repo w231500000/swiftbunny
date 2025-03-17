@@ -1,12 +1,15 @@
 <script setup>
+import { RouterView } from 'vue-router';
+
 
 </script>
 
 <template>
-<el-button type="primary">Primary</el-button>
+<!-- 一級路由出口組件 -->
+<router-view> </router-view>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
 header {
   line-height: 1.5;
   max-height: 100vh;

@@ -1,5 +1,5 @@
 import js from '@eslint/js'
-import pluginVue from 'eslint-plugin-vue'
+import pluginVue, { rules } from 'eslint-plugin-vue'
 import globals from 'globals'
 
 export default [
@@ -19,6 +19,9 @@ export default [
         ...globals.browser,
       },
     },
+  },
+  rules={
+    'vue/multi-word-component-names': 0, // 组件名可以不是多词
   },
 
   js.configs.recommended,
