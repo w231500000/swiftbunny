@@ -16,10 +16,25 @@ getCategory().then(res => {
 })
 
 
+// 引入 FontAwesome
+import { library } from '@fortawesome/fontawesome-svg-core'
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import { faUser, faHeart, faCommentDots, faCircleQuestion, faTags, faBoxArchive, faFishFins, faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons'
+import { faFacebook, faInstagram } from '@fortawesome/free-brands-svg-icons'
+
+// 添加需要的 icon
+library.add(faUser, faHeart, faCommentDots, faCircleQuestion, faFacebook, faInstagram, faTags, faBoxArchive, faFishFins, faMagnifyingGlass )
+
+
 
 const app = createApp(App)
 
 app.use(createPinia())
 app.use(router)
 
+// 將 FontAwesomeIcon 註冊為全局組件
+app.component('font-awesome-icon', FontAwesomeIcon)
+
 app.mount('#app')
+
+

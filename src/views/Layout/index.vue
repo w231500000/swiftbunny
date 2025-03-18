@@ -1,15 +1,30 @@
+<script setup>
+import LayoutNav from './components/LayoutNav.vue';
+import LayoutHeader from './components/LayoutHeader.vue';
+import LayoutFooter from './components/LayoutFooter.vue';
+</script>
+
 <template>
-  <div>
-    我是首頁
-    <!-- 二級路由出口 -->
-     <router-view> </router-view>
+  <div class="layout-container">
+    <LayoutNav/>
+    <LayoutHeader/>
+    <RouterView/>
+    <LayoutFooter/>
+
   </div>
 </template>
 
-<script setup>
 
-</script>
+
+
 
 <style lang="scss" scoped>
+
+.layout-container {
+  display: flex;
+  flex-direction: column;
+  width: 100vw; /* 確保容器佔滿寬度 */
+  height: 100vh; /* 確保容器至少佔滿整個視窗高度 */
+}
 
 </style>
