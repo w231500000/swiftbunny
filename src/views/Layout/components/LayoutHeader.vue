@@ -1,4 +1,8 @@
 <script setup>
+import { useCategoryStore } from '@/stores/category'
+const categoryStore = useCategoryStore()
+
+
 
 </script>
 
@@ -6,21 +10,13 @@
   <header class='app-header'>
     <div class="container">
       <h1 class="logo">
-        <RouterLink to="/">小兔鲜</RouterLink>
+        <RouterLink to="/">SwiftBunny</RouterLink>
       </h1>
       <ul class="app-header-nav">
-        <li class="home">
-          <RouterLink to="/">首頁</RouterLink>
+        <li class="home" v-for="item in categoryStore.categoryList" :key="item.id">
+          <RouterLink to="/">{{item.name}}</RouterLink>
         </li>
-        <li>
-          <RouterLink to="/">居家</RouterLink>
-        </li>
-        <li>
-          <RouterLink to="/">美食</RouterLink>
-        </li>
-        <li>
-          <RouterLink to="/">服飾</RouterLink>
-        </li>
+
       </ul>
       <!-- 頭部導航 -->
       <div class="search">
@@ -48,7 +44,8 @@
 
     a {
       display: block;
-      height: 132px;
+      margin-top: 10px;
+      height: 120px;
       width: 100%;
       text-indent: -9999px;
       background: url('@/assets/images/logo.png') no-repeat center 18px / contain;
@@ -85,16 +82,16 @@
   }
 }
   .search {
-    width: 170px;
+    width: 200px;
     height: 32px;
     position: relative;
-    margin-left: 200px;
+    margin-top: 6px;
     border-bottom: 1px solid #e7e7e7;
     line-height: 32px;
 
     .icon-search {
       font-size: 18px;
-      margin-left: 5px;
+
     }
 
     input {

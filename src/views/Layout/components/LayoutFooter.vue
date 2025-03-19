@@ -56,7 +56,7 @@
             <a href="javascript:;">搜索推薦</a>
             <a href="javascript:;">友情連結</a>
           </p>
-          <p>CopyRight © 小兔鲜儿</p>
+          <p>CopyRight © SwiftBunny</p>
         </div>
       </div>
     </div>
@@ -65,7 +65,6 @@
 
 <style scoped lang='scss'>
 .app_footer {
-  overflow: hidden;
   background-color: #f5f5f5;
   padding-top: 20px;
 
