@@ -17,7 +17,9 @@ onMounted(() => categoryStore.getCategory())
     <LayoutFixed/>
     <LayoutNav/>
     <LayoutHeader/>
-    <RouterView/>
+    <!-- 添加key 破壞他的復用機制 強制銷毀重建 -->
+    <!-- <RouterView :key="$route.fullPath"/> -->
+    <RouterView />
     <LayoutFooter/>
 
   </div>

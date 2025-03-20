@@ -1,5 +1,6 @@
 <script setup>
-
+import { ref } from 'vue'
+const confirm = ref(false)
 </script>
 
 <template>

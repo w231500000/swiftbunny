@@ -8,6 +8,8 @@ import Home from '@/views/Home/index.vue' // 引入home頁面
 import Category from '@/views/Category/index.vue' // 引入category頁面
 
 
+
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   // 路由配置path和component對應關係的位置
@@ -21,7 +23,7 @@ const router = createRouter({
           component: Home
         },
         {
-          path: 'category',
+          path: 'category/:id',
           component: Category
         }
       ]

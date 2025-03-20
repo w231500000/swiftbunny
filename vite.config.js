@@ -26,7 +26,8 @@ export default defineConfig({
   resolve: {
     // 實際的路徑轉換 @ => src
     alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url))
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+
     },
   },
   css:{

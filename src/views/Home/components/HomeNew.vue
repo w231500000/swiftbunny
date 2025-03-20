@@ -33,7 +33,7 @@ onMounted(() => getNewList())
       <RouterLink to="/">
         <img :src="item.picture" alt="" />
         <p class="name">{{ item.name }}</p>
-        <p class="price">&yen;{{ item.price }}</p>
+        <p class="price">${{ item.price }}</p>
       </RouterLink>
     </li>
   </ul>
