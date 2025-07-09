@@ -6,7 +6,8 @@ import Login from '@/views/Login/index.vue' // 引入login頁面
 import Layout from '@/views/Layout/index.vue' // 引入layout頁面
 import Home from '@/views/Home/index.vue' // 引入home頁面
 import Category from '@/views/Category/index.vue' // 引入category頁面
-
+import SubCategory from '@/views/SubCategory/index.vue' // 引入subcategory頁面
+import Detail from '@/views/Detail/index.vue' // 引入detail頁面
 
 
 
@@ -25,6 +26,14 @@ const router = createRouter({
         {
           path: 'category/:id',
           component: Category
+        },
+        {
+          path: 'category/sub/:id',
+          component: SubCategory
+        },
+        {
+          path: 'detail/:id',
+          component: Detail
         }
       ]
     },
@@ -33,6 +42,13 @@ const router = createRouter({
       component: Login,
     },
   ],
+
+  //路由滾動行為訂製
+  scrollBehavior(){
+    return {
+      top: 0
+    }
+  }
 })
 
 export default router

@@ -1,38 +1,30 @@
 <script setup>
-
-import { getCategoryAPI } from '@/apis/category'
-import { onMounted, ref } from 'vue'
-import { useRoute } from 'vue-router'
-import { getBannerAPI } from '@/apis/home'
+import { ref, onMounted } from 'vue'
 import { getGoodsAPI } from '@/apis/home'
-import { onBeforeRouteUpdate } from 'vue-router'
+import { useBanner } from '@/views/Category/composables/useBanner'
+import { useCategory } from '@/views/Category/composables/useCategory'
 
-
+const { bannerList } = useBanner()
+const { categoryData } = useCategory()
 // 獲取數據
-const categoryData = ref({})
-const route = useRoute()
-const getCategory = async (id = route.params.id) => {
-  const res = await getCategoryAPI(id)
-  categoryData.value = res.result
-}
-onMounted(() => getCategory())
+// const categoryData = ref({})
+// const route = useRoute()
+// const getCategory = async (id = route.params.id) => {
+//   const res = await getCategoryAPI(id)
+//   categoryData.value = res.result
+// }
+// onMounted(() => getCategory())
 
-// 目標:路由參數變化的時候，可以把分類數據接口重新發送
-onBeforeRouteUpdate((to) => {
-  console.log('路由參數變化了');
-  // 存在問題:使用最新路由參數請求最新的分類數據
-  getCategory(to.params.id)
-})
 
 // 獲取banner
-const bannerList = ref([])
-const getBanner = async () => {
-  const res = await getBannerAPI({
-    distributionSite: '2',
-  })
-  bannerList.value = res.result
-}
-onMounted(() => getBanner())
+// const bannerList = ref([])
+// const getBanner = async () => {
+//   const res = await getBannerAPI({
+//     distributionSite: '2',
+//   })
+//   bannerList.value = res.result
+// }
+// onMounted(() => getBanner())
 
 
 const goodsProduct = ref([])
@@ -186,23 +178,23 @@ onMounted(async () => {
 }
 
 .goods-list {
-      width: 990px;
-      display: flex;
-      flex-wrap: wrap;
+  width: 990px;
+  display: flex;
+  flex-wrap: wrap;
 
-      li {
-        width: 240px;
-        height: 300px;
-        margin-right: 10px;
-        margin-bottom: 10px;
+  li {
+    width: 240px;
+    height: 300px;
+    margin-right: 10px;
+    margin-bottom: 10px;
 
-        &:nth-last-child(-n + 4) {
-          margin-bottom: 0;
-        }
-
-        &:nth-child(4n) {
-          margin-right: 0;
-        }
-      }
+    &:nth-last-child(-n + 4) {
+      margin-bottom: 0;
     }
+
+    &:nth-child(4n) {
+      margin-right: 0;
+    }
+  }
+}
 </style>
