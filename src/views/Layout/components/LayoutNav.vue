@@ -10,7 +10,7 @@ const confirm = ref(false)
         <!-- 多模版渲染 區分登入狀態與非登入狀態 -->
 
         <!-- 适配思路: 登入時顯示第一塊 非登入是顯示第二塊  是否有token -->
-        <template v-if="true">
+        <template v-if="false">
           <li><a href="javascript:;"><font-awesome-icon :icon="['fas', 'user']" class="user-icon" />Trista</a></li>
           <li>
             <el-popconfirm @confirm="confirm" title="确认退出吗?" confirm-button-text="确认" cancel-button-text="取消">
@@ -23,7 +23,7 @@ const confirm = ref(false)
           <li><a href="javascript:;">會員中心</a></li>
         </template>
         <template v-else>
-          <li><a href="javascript:;">請先登入</a></li>
+          <li><a href="javascript:;" @click="$router.push('/login')">請先登入</a></li>
           <li><a href="javascript:;">幫助中心</a></li>
           <li><a href="javascript:;">關於我們</a></li>
         </template>

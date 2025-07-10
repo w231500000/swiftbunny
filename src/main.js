@@ -9,7 +9,10 @@ import router from './router'
 // 引入初始化樣式文件
 import '@/styles/common.scss'
 
-//測試接口函數
+// 引入全局組件插件
+import { componentPlugin } from '@/components'
+
+// 測試接口函數
 import { getCategory } from '@/apis/testAPI'
 getCategory().then(res => {
   console.log(res)
@@ -31,6 +34,7 @@ const app = createApp(App)
 
 app.use(createPinia())
 app.use(router)
+app.use(componentPlugin)
 
 // 將 FontAwesomeIcon 註冊為全局組件
 app.component('font-awesome-icon', FontAwesomeIcon)
