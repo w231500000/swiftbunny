@@ -1,6 +1,17 @@
 <script setup>
 import { ref } from 'vue'
-const confirm = ref(false)
+import { useUserStore } from '@/stores/user'
+import { useRouter } from 'vue-router'
+const userStore = useUserStore()
+const router = useRouter()
+
+const confirm = () => {
+  // 退出登入邏輯實現
+  // 1. 清除用戶信息 觸發action
+  userStore.clearUserInfo()
+  // 2. 跳轉到登入頁面
+  router.push('/')
+}
 </script>
 
 <template>
@@ -10,10 +21,10 @@ const confirm = ref(false)
         <!-- 多模版渲染 區分登入狀態與非登入狀態 -->
 
         <!-- 适配思路: 登入時顯示第一塊 非登入是顯示第二塊  是否有token -->
-        <template v-if="false">
-          <li><a href="javascript:;"><font-awesome-icon :icon="['fas', 'user']" class="user-icon" />Trista</a></li>
+        <template v-if="userStore.userInfo.token">
+          <li><a href="javascript:;"><font-awesome-icon :icon="['fas', 'user']" class="user-icon" />{{ userStore.userInfo.account }}</a></li>
           <li>
-            <el-popconfirm @confirm="confirm" title="确认退出吗?" confirm-button-text="确认" cancel-button-text="取消">
+            <el-popconfirm @confirm="confirm" title="確認退出嗎?" confirm-button-text="確認" cancel-button-text="取消">
               <template #reference>
                 <a href="javascript:;">退出登入</a>
               </template>

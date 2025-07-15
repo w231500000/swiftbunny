@@ -2,11 +2,18 @@
 
 // 表單校驗(帳號名+密碼)
 import { ref } from 'vue'
+import 'element-plus/es/components/message/style/css'
+import { ElMessage } from 'element-plus'
+import { useRouter } from 'vue-router'
 
-// 1.準備表單對象
+import { useUserStore } from '@/stores/user'
+
+const userStore = useUserStore()
+
+// 1.準備表單對象(xiaotuxian001, 123456)
 const form = ref({
-  account: '',
-  password: '',
+  account: 'xiaotuxian001',
+  password: '123456',
   agree: true
 })
 
@@ -34,13 +41,23 @@ const rules = {
 
 // 3. 獲取form實例做統一校驗
 const formRef = ref(null)
+const router = useRouter()
 const doLogin = () => {
-  formRef.value.validate((valid) => {
+  const { account, password } = form.value
+  //調用實例方法
+  formRef.value.validate(async (valid) => {
     // valid為true表示校驗通過，false表示校驗失敗
     if(valid){
-      console.log('校驗通過')
-    }else{
-      console.log('校驗失敗')
+      // TODO 登入
+      userStore.getUserInfo({account, password})
+      // 1.提示用戶(xiaotuxian001, 123456)
+      ElMessage({
+        message: '登入成功',
+        type: 'success'
+      })
+      // 2.跳轉首頁
+      router.replace('/')
+      // 3.保存用戶信息到pinia
     }
   })
 }
