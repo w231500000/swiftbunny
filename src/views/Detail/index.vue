@@ -4,9 +4,10 @@ import { getDetail } from '@/apis/detail'
 import { onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
+import { useCartStore } from '@/stores/cartStore'
 import DetailHot from './components/DetailHot.vue'
 
-
+const cartStore = useCartStore()
 const goods = ref({})
 const route = useRoute()
 const getGoods = async () => {
@@ -28,24 +29,24 @@ const countChange = (count) => {
   console.log(count)
 }
 
-// 添加购物车
+// 添加購物車
 const addCart = () => {
   if (skuObj.skuId) {
     console.log(skuObj, cartStore.addCart)
-    // 规则已经选择  触发action
+    // 規則已經選擇  觸發action
     cartStore.addCart({
-      id: goods.value.id,
-      name: goods.value.name,
-      picture: goods.value.mainPictures[0],
-      price: goods.value.price,
-      count: count.value,
-      skuId: skuObj.skuId,
-      attrsText: skuObj.specsText,
-      selected: true
+      id: goods.value.id, // 商品id
+      name: goods.value.name, // 商品名稱
+      picture: goods.value.mainPictures[0], // 商品圖片
+      price: goods.value.price, // 商品價格
+      count: count.value, // 商品數量
+      skuId: skuObj.skuId, // 規格id
+      attrsText: skuObj.specsText,  // 規格文字
+      selected: true // 商品是否選中
     })
   } else {
-    // 规格没有选择 提示用户
-    ElMessage.warning('请选择规格')
+    // 規格没有選擇 提示用户
+    ElMessage.warning('請選擇規格')
   }
 }
 
@@ -78,7 +79,7 @@ const addCart = () => {
             <div class="media">
               <!-- 图片预览区 -->
               <XtxImageView :image-list="goods.mainPictures" />
-              <!-- 统计数量 -->
+              <!-- 統計數量 -->
               <ul class="goods-sales">
                 <li>
                   <p>銷量人氣</p>
@@ -103,7 +104,7 @@ const addCart = () => {
               </ul>
             </div>
             <div class="spec">
-              <!-- 商品信息区 -->
+              <!-- 商品信息區 -->
               <p class="g-name"> {{ goods.name }} </p>
               <p class="g-desc">{{ goods.desc }} </p>
               <p class="g-price">
@@ -127,9 +128,9 @@ const addCart = () => {
               </div>
               <!-- sku组件 -->
               <XtxSku :goods="goods" @change="skuChange" />
-              <!-- 数据组件 -->
+              <!-- 數據組件 -->
               <el-input-number v-model="count" @change="countChange" />
-              <!-- 按钮组件 -->
+              <!-- 按鈕組件 -->
               <div>
                 <el-button size="large" class="btn" @click="addCart">
                   加入购物车

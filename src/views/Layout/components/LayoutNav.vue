@@ -10,7 +10,7 @@ const confirm = () => {
   // 1. 清除用戶信息 觸發action
   userStore.clearUserInfo()
   // 2. 跳轉到登入頁面
-  router.push('/')
+  router.push('/login')
 }
 </script>
 
