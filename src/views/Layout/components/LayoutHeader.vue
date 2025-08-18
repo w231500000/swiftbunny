@@ -1,7 +1,7 @@
 <script setup>
-import { useCategoryStore } from '@/stores/category'
+import { useCategoryStore } from '@/stores/categoryStore'
 const categoryStore = useCategoryStore()
-
+import HeaderCart from './HeaderCart.vue'
 
 
 </script>
@@ -23,7 +23,7 @@ const categoryStore = useCategoryStore()
         <font-awesome-icon :icon="['fas', 'magnifying-glass']" class="icon-search"/>
         <input type="text" placeholder="搜一搜">
       </div>
-      <!-- 头部购物车 -->
+      <!-- 頭部購物車 -->
       <HeaderCart />
     </div>
 </header>

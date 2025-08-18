@@ -8,7 +8,7 @@ import Home from '@/views/Home/index.vue' // 引入home頁面
 import Category from '@/views/Category/index.vue' // 引入category頁面
 import SubCategory from '@/views/SubCategory/index.vue' // 引入subcategory頁面
 import Detail from '@/views/Detail/index.vue' // 引入detail頁面
-
+import CartList from '@/views/CartList/index.vue' // 引入cartlist頁面
 
 
 const router = createRouter({
@@ -34,6 +34,10 @@ const router = createRouter({
         {
           path: 'detail/:id',
           component: Detail
+        },
+        {
+          path: 'cartlist',
+          component: CartList
         }
       ]
     },

@@ -23,11 +23,11 @@ getCategory().then(res => {
 // 引入 FontAwesome
 import { library } from '@fortawesome/fontawesome-svg-core'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { faUser, faHeart, faCommentDots, faCircleQuestion, faTags, faBoxArchive, faFishFins, faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons'
+import { faUser, faHeart, faCommentDots, faCircleQuestion, faTags, faBoxArchive, faFishFins, faMagnifyingGlass, faCartShopping, faXmark } from '@fortawesome/free-solid-svg-icons'
 import { faFacebook, faInstagram } from '@fortawesome/free-brands-svg-icons'
 
 // 添加需要的 icon
-library.add(faUser, faHeart, faCommentDots, faCircleQuestion, faFacebook, faInstagram, faTags, faBoxArchive, faFishFins, faMagnifyingGlass )
+library.add(faUser, faHeart, faCommentDots, faCircleQuestion, faFacebook, faInstagram, faTags, faBoxArchive, faFishFins, faMagnifyingGlass, faCartShopping, faXmark )
 
 
 
