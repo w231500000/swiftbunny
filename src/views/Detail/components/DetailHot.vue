@@ -12,15 +12,15 @@ const props = defineProps({
   }
 })
 
-// 适配title 1 - 24小时热榜  2-周热榜
+// 适配title 1 - 24小時熱榜  2-周熱榜
 const TYPEMAP = {
-  1: '24小时热榜',
-  2: '周热榜'
+  1: '24小時熱榜',
+  2: '周熱榜'
 }
 const title = computed(() => TYPEMAP[props.hotType])
 
 // 1. 封装接口
-// 2. 调用接口渲染模版
+// 2. 調用接口渲染模版
 const hotList = ref([])
 const route = useRoute()
 const getHotList = async () => {
@@ -37,7 +37,7 @@ onMounted(() => getHotList())
 <template>
   <div class="goods-hot">
     <h3>{{ title }}</h3>
-    <!-- 商品区块 -->
+    <!-- 商品區塊 -->
     <RouterLink to="/" class="goods-item" v-for="item in hotList" :key="item.id">
       <img :src="item.picture" alt="" />
       <p class="name ellipsis">{{ item.name }}</p>

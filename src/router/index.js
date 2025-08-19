@@ -9,7 +9,9 @@ import Category from '@/views/Category/index.vue' // 引入category頁面
 import SubCategory from '@/views/SubCategory/index.vue' // 引入subcategory頁面
 import Detail from '@/views/Detail/index.vue' // 引入detail頁面
 import CartList from '@/views/CartList/index.vue' // 引入cartlist頁面
-
+import Checkout from '@/views/Checkout/index.vue' // 引入checkout頁面
+import Pay from '@/views/Pay/index.vue' // 引入pay頁面
+import PayBack from '@/views/Pay/PayBack.vue' // 引入payback頁面
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -38,6 +40,18 @@ const router = createRouter({
         {
           path: 'cartlist',
           component: CartList
+        },
+        {
+          path: 'checkout',
+          component: Checkout
+        },
+        {
+          path: 'pay',
+          component: Pay
+        },
+        {
+          path: 'paycallback',
+          component: PayBack
         }
       ]
     },

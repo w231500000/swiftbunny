@@ -113,16 +113,16 @@ const addCart = () => {
               </p>
               <div class="g-service">
                 <dl>
-                  <dt>促销</dt>
-                  <dd>12月好物放送，App领券购买直降120元</dd>
+                  <dt>促銷</dt>
+                  <dd>12月好物放送，App領券購買直降120元</dd>
                 </dl>
                 <dl>
-                  <dt>服务</dt>
+                  <dt>服務</dt>
                   <dd>
-                    <span>无忧退货</span>
+                    <span>無憂退貨</span>
                     <span>快速退款</span>
-                    <span>免费包邮</span>
-                    <a href="javascript:;">了解详情</a>
+                    <span>免費包郵</span>
+                    <a href="javascript:;">了解詳情</a>
                   </dd>
                 </dl>
               </div>
@@ -133,7 +133,7 @@ const addCart = () => {
               <!-- 按鈕組件 -->
               <div>
                 <el-button size="large" class="btn" @click="addCart">
-                  加入购物车
+                  加入購物車
                 </el-button>
               </div>
 
@@ -141,25 +141,25 @@ const addCart = () => {
           </div>
           <div class="goods-footer">
             <div class="goods-article">
-              <!-- 商品详情 -->
+              <!-- 商品詳情 -->
               <div class="goods-tabs">
                 <nav>
-                  <a>商品详情</a>
+                  <a>商品詳情</a>
                 </nav>
                 <div class="goods-detail">
-                  <!-- 属性 -->
+                  <!-- 屬性 -->
                   <ul class="attrs">
                     <li v-for="item in goods.details.properties" :key="item.value">
                       <span class="dt">{{ item.name }}</span>
                       <span class="dd">{{ item.value }}</span>
                     </li>
                   </ul>
-                  <!-- 图片 -->
+                  <!-- 圖片 -->
                   <img v-for="img in goods.details.pictures" :src="img" :key="img" alt="">
                 </div>
               </div>
             </div>
-            <!-- 24热榜+专题推荐 -->
+            <!-- 24熱榜+專題推薦 -->
             <div class="goods-aside">
               <!-- 24小时 -->
               <DetailHot :hot-type="1" />
@@ -406,7 +406,11 @@ const addCart = () => {
 
 .btn {
   margin-top: 20px;
-
+}
+.btn:hover {
+  color: $xtxColor;
+  background-color: rgba(39, 186, 155, 0.1) !important;
+  border-color: rgba(39, 186, 155, 0.8)
 }
 
 .bread-container {

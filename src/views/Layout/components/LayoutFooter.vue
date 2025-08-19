@@ -64,6 +64,7 @@
 </template>
 
 <style scoped lang='scss'>
+
 .app_footer {
   background-color: #f5f5f5;
   padding-top: 20px;

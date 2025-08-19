@@ -47,7 +47,7 @@ const tabChange = () => {
   getGoodList()
 }
 
-// 無限滚动
+// 無限滾動
 const disabled = ref(false)
 const load = async() => {
   console.log('load')
