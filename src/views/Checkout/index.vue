@@ -84,7 +84,7 @@ const createOrder = async () => {
               </ul>
             </div>
             <div class="action">
-              <el-button size="large" @click="showDialog = true">切换地址</el-button>
+              <el-button size="large" @click="showDialog = true">切換地址</el-button>
               <el-button size="large">添加地址</el-button>
             </div>
           </div>
@@ -268,6 +268,20 @@ const createOrder = async () => {
         margin-right: 10px;
       }
     }
+  }
+
+  /* hover */
+  :deep(.action .el-button:hover) {
+    background-color: rgba(255, 136, 0, 0.1) ;
+    border-color: rgba(255, 136, 0, 0.8);
+    color: $xtxColor;
+  }
+
+  /* 點擊/active 狀態 */
+  :deep(.action .el-button:active) {
+    background-color: rgba(255, 136, 0, 0.1);
+    border-color:  $xtxColor;
+    color: $xtxColor;
   }
 }
 

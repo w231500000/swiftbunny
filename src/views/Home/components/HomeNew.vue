@@ -51,7 +51,7 @@ onMounted(() => getNewList())
     width: 306px;
     height: 406px;
 
-    background: #f0f9f4;
+    background: #fff5ec;
     transition: all .5s;
 
     &:hover {

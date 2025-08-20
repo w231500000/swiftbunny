@@ -30,8 +30,8 @@ const confirm = () => {
               </template>
             </el-popconfirm>
           </li>
-          <li><a href="javascript:;">我的訂單</a></li>
-          <li><a href="javascript:;">會員中心</a></li>
+          <li><a href="javascript:;" @click="$router.push('/member/order')">我的訂單</a></li>
+          <li><a href="javascript:;" @click="$router.push('/member')">會員中心</a></li>
         </template>
         <template v-else>
           <li><a href="javascript:;" @click="$router.push('/login')">請先登入</a></li>

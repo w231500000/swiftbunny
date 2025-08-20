@@ -20,11 +20,10 @@ onMounted(() => getHotList())
     <ul class="goods-list">
       <li v-for="item in hotList" :key="item.id">
         <RouterLink to="/">
-          <img :src="item.picture" alt="" />
+          <img v-img-lazy="item.picture" :src="item.picture" alt="" />
           <p class="name">{{ item.title }}</p>
           <p class="desc">{{ item.alt }}</p>
         </RouterLink>
-
       </li>
     </ul>
   </HomePanel>
@@ -52,7 +51,7 @@ onMounted(() => getHotList())
     width: 306px;
     height: 406px;
 
-    background: #f0f9f4;
+    background: #fff5ec;
     transition: all .5s;
 
     &:hover {

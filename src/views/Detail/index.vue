@@ -409,8 +409,8 @@ const addCart = () => {
 }
 .btn:hover {
   color: $xtxColor;
-  background-color: rgba(39, 186, 155, 0.1) !important;
-  border-color: rgba(39, 186, 155, 0.8)
+  background-color: rgba(255, 136, 0, 0.1) !important;
+  border-color: rgba(255, 136, 0, 0.8)
 }
 
 .bread-container {

@@ -12,6 +12,9 @@ import CartList from '@/views/CartList/index.vue' // 引入cartlist頁面
 import Checkout from '@/views/Checkout/index.vue' // 引入checkout頁面
 import Pay from '@/views/Pay/index.vue' // 引入pay頁面
 import PayBack from '@/views/Pay/PayBack.vue' // 引入payback頁面
+import Member from '@/views/Member/index.vue' // 引入member頁面
+import UserInfo from '@/views/Member/components/UserInfo.vue' // 引入userinfo頁面
+import UserOrder from '@/views/Member/components/UserOrder.vue' // 引入userorder頁面
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -52,6 +55,20 @@ const router = createRouter({
         {
           path: 'paycallback',
           component: PayBack
+        },
+        {
+          path: 'member',
+          component: Member,
+          children:[
+            {
+              path: '',
+              component: UserInfo
+            },
+            {
+              path: 'order',
+              component: UserOrder
+            }
+          ]
         }
       ]
     },
